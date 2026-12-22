@@ -1,0 +1,18 @@
+
+from fastapi.testclient import TestClient
+from main import app
+
+client = TestClient(app)
+
+def test_home():
+    response = client.get("/")
+    assert response.status_code == 200
+
+def test_health():
+    response = client.get("/health")
+    assert response.json() == {"status": "healthy"}
+
+def test_jobs():
+    response = client.get("/jobs")
+    assert response.status_code == 200
+    assert len(response.json()["jobs"]) == 3
